@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Proofwork</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE confident studio launch, light and editorial, deliberately unlike the SkillCertify product
+   IDEA a printed proof sheet: each candidate is a stamped, tear-off evidence slip clipped to the page
+   PICTURE the evidence slip: big score columns, lab receipts, a pink stamp; candidate list as index tabs
+   COLOUR ice #dff1f7 ground, ink #06222e, hot pink #ff2e7e accent, white paper
+   TYPE Space Grotesk 500/700 display + Inter text
+   LAYOUT laptop: giant title across the top, slip + index tabs beneath; phone: title, slip, tabs as chips */
+:root{--bg:#dff1f7;--paper:#ffffff;--ink:#06222e;--mute:#3d5a66;--line:#b9d6e0;--pink:#ff2e7e;--pinksoft:#ffe0ec;--deep:#06222e}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.note{background:var(--ink);color:#fff;font-size:13px;padding:8px max(5vw,16px);display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}
+.note button{font:600 13px Inter,sans-serif;background:var(--pink);color:#fff;border:0;border-radius:999px;padding:6px 12px;cursor:pointer;min-height:32px}
+header{padding:18px max(5vw,16px,env(safe-area-inset-left,0px));border-bottom:2px solid var(--ink)}
+header .wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.logo{font:700 24px/1 "Space Grotesk",sans-serif;letter-spacing:-.04em;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo b{display:inline-grid;place-items:center;width:30px;height:30px;border:2px solid var(--ink);border-radius:50%;font-size:15px;transform:rotate(-12deg)}
+nav{display:flex;gap:20px;flex-wrap:wrap;margin-left:auto;font-weight:500;font-size:15px}
+nav a{text-decoration:none;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--pink)}
+.btn{display:inline-block;background:var(--ink);color:#fff;border:2px solid var(--ink);border-radius:999px;padding:12px 22px;font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;min-height:48px}
+.btn:hover{background:var(--pink);border-color:var(--pink)}
+.btn.line{background:transparent;color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;letter-spacing:-.03em;margin:0}
+h1{font-size:clamp(44px,8.4vw,120px);line-height:.95;font-weight:700;max-width:12ch}
+h1 em{font-style:normal;color:var(--pink)}
+h2{font-size:clamp(32px,4.4vw,58px);line-height:1;font-weight:700;max-width:18ch;margin-bottom:16px}
+h3{font-size:21px;font-weight:700;line-height:1.2;margin-bottom:6px}
+.lead{font-size:19px;color:var(--mute);max-width:58ch;margin:0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,22rem);gap:40px;align-items:end}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.desk{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:0;margin-top:48px;align-items:start}
+.index{display:grid;gap:8px;padding-top:28px}
+.index button{all:unset;cursor:pointer;background:var(--paper);border:2px solid var(--ink);border-right:0;border-radius:14px 0 0 14px;padding:14px 16px;font:600 15px Inter,sans-serif;min-height:48px;box-sizing:border-box}
+.index button small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.index button[aria-selected=true]{background:var(--ink);color:#fff}
+.index button[aria-selected=true] small{color:#b9d6e0}
+.slip{position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:clamp(18px,3vw,36px);box-shadow:10px 10px 0 var(--ink)}
+.slip::before{content:"";position:absolute;left:-2px;right:-2px;top:96px;border-top:2px dashed var(--line)}
+.stamp{position:absolute;right:clamp(14px,3vw,34px);top:clamp(14px,2vw,24px);border:3px solid var(--pink);color:var(--pink);border-radius:10px;padding:6px 12px;font:700 15px "Space Grotesk",sans-serif;transform:rotate(8deg);letter-spacing:.02em;background:var(--paper)}
+.who{display:flex;gap:16px;align-items:center;min-height:56px;padding-right:130px}
+.mono{width:56px;height:56px;border-radius:50%;background:var(--pinksoft);display:grid;place-items:center;font:700 20px "Space Grotesk",sans-serif;flex:none}
+.who h3{font-size:26px;margin:0}
+.who p{margin:0;color:var(--mute);font-size:14px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:44px}
+.col{border-left:2px solid var(--ink);padding:4px 0 4px 14px}
+.col b{display:block;font:700 clamp(40px,5vw,64px)/1 "Space Grotesk",sans-serif;letter-spacing:-.04em}
+.col span{font-size:14px;color:var(--mute);display:block}
+.col i{display:block;font-style:normal;font-size:13px;margin-top:6px}
+.col i.pass{color:#0b7a4b}
+.receipts{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;margin-top:32px}
+.rlist{list-style:none;margin:0;padding:0;font-size:15px}
+.rlist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:9px 0;border-bottom:1px dotted var(--mute)}
+.rlist li small{display:block;color:var(--mute);font-size:13px}
+.rlist .v{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;align-self:center}
+.side h4{margin:0 0 8px;font:600 13px Inter,sans-serif;color:var(--mute)}
+.ai{background:var(--bg);border-radius:12px;padding:16px;margin-bottom:14px}
+.ai b{font:700 32px/1 "Space Grotesk",sans-serif;display:block}
+.ai span{font-size:14px;color:var(--mute)}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;font-size:14px}
+.kv dd{margin:0;font-weight:600;text-align:right}
+.kv dt{color:var(--mute)}
+.slipfoot{margin-top:22px;font-size:13px;color:var(--mute)}
+.ink{background:var(--deep);color:#fff}
+.ink .lead{color:#b9d6e0}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:36px;border:2px solid currentColor;border-radius:18px;overflow:hidden}
+.split>div{padding:clamp(20px,3vw,36px)}
+.split>div+div{border-left:2px solid currentColor}
+.split ul{padding-left:20px;margin:14px 0 22px}
+.split li{margin:6px 0}
+.ink .btn{background:var(--pink);border-color:var(--pink)}
+.ink .btn.line{background:transparent;color:#fff;border-color:#fff}
+.steps{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-top:32px}
+.step{flex:0 0 min(80%,340px);scroll-snap-align:start;background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:24px;min-height:220px;display:flex;flex-direction:column}
+.step .n{font:700 56px/1 "Space Grotesk",sans-serif;color:var(--pink);margin-bottom:auto}
+.step p{margin:6px 0 0;color:var(--mute)}
+.stepnav{display:flex;gap:10px;margin-top:12px}
+.stepnav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);font:600 20px Inter,sans-serif;cursor:pointer;color:var(--ink)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.card{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:22px}
+.card .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.card .s{font:700 36px/1 "Space Grotesk",sans-serif;color:var(--pink)}
+.card p{margin:8px 0 0;font-size:14px;color:var(--mute)}
+.switch{display:inline-flex;border:2px solid var(--ink);border-radius:999px;padding:4px;margin-top:24px;background:var(--paper)}
+.switch button{all:unset;cursor:pointer;padding:10px 18px;border-radius:999px;font:600 15px Inter,sans-serif;min-height:24px}
+.switch button[aria-pressed=true]{background:var(--ink);color:#fff}
+.cmp{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.cmp li{display:grid;grid-template-columns:minmax(0,14rem) minmax(0,1fr);gap:16px;background:var(--paper);border-radius:12px;padding:16px 18px;border:2px solid var(--ink)}
+.cmp li b{font-weight:600}
+.cmp.us li span{color:var(--ink);font-weight:500}
+.cmp.them li span{color:var(--mute)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:32px;align-items:stretch}
+.calc .card{display:flex;flex-direction:column;gap:12px}
+input[type=range]{width:100%;accent-color:var(--pink);min-height:32px}
+.big{font:700 clamp(40px,5vw,64px)/1 "Space Grotesk",sans-serif;letter-spacing:-.03em}
+.save{background:var(--pinksoft);border-radius:12px;padding:12px 14px;font-weight:600}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.plans .card b{font:700 30px/1.1 "Space Grotesk",sans-serif;display:block;margin:6px 0}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:32px;border-top:2px solid var(--ink)}
+.metrics div{padding:18px 18px 0 0}
+.metrics b{display:block;font:700 20px "Space Grotesk",sans-serif}
+.metrics span{font-size:14px;color:var(--mute)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
+label{font-size:14px;display:grid;gap:6px;font-weight:500}
+label.chk{display:flex;gap:10px;align-items:flex-start;grid-column:1/-1;font-weight:400}
+label.chk input{width:20px;height:20px;flex:none;margin-top:3px}
+input:not([type]),input[type=email],select{font:16px Inter,sans-serif;padding:12px 14px;border:2px solid #fff;border-radius:12px;background:transparent;color:#fff;min-height:48px}
+select option{color:#06222e}
+form .full{grid-column:1/-1}
+.msg{grid-column:1/-1;background:var(--pink);color:#fff;border-radius:12px;padding:12px 14px}
+footer{font-size:14px;border-top:2px solid var(--ink)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.rv{display:inline-block;background:var(--pink);color:#fff;font:600 12px Inter,sans-serif;border-radius:999px;padding:1px 8px;margin-left:6px;white-space:nowrap;vertical-align:middle;line-height:1.6}
+body.clean .rv{display:none}
+@media(max-width:900px){.hero-grid,.receipts,.calc{grid-template-columns:minmax(0,1fr)}.grid3,.plans{grid-template-columns:minmax(0,1fr)}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.desk{grid-template-columns:minmax(0,1fr)}.index{display:flex;flex-wrap:wrap;padding:0 0 12px}.index button{border-right:2px solid var(--ink);border-radius:999px;padding:10px 16px}.index button small{display:none}}
+@media(max-width:640px){nav{display:none}header .btn{margin-left:auto}.split{grid-template-columns:minmax(0,1fr)}.split>div+div{border-left:0;border-top:2px solid currentColor}.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.who{padding-right:0;padding-top:44px}.slip::before{top:132px}.cmp li{grid-template-columns:minmax(0,1fr);gap:4px}form{grid-template-columns:minmax(0,1fr)}.slip{box-shadow:6px 6px 0 var(--ink)}}
+@media(prefers-reduced-motion:no-preference){.stamp{animation:thud .5s ease-out both}@keyframes thud{from{transform:rotate(8deg) scale(1.6);opacity:0}to{transform:rotate(8deg) scale(1);opacity:1}}}
+</style>
+</head><body>
+<div class="note"><span>Concept B, for internal review. Same ideas as the first draft, new look. Pink tags mark claims to confirm.</span><button id="rvt" type="button" aria-pressed="false">Hide review notes</button></div>
+<header><div class="wrap">
+  <a class="logo" href="#top"><b>P</b>Proofwork</a>
+  <nav><a href="#hire">Hire</a><a href="#verify">How we verify</a><a href="#talent">Talent</a><a href="#pricing">Pricing</a><a href="#experts">Experts</a><a href="#trust">Trust</a></nav>
+  <a class="btn" href="#start">Request talent</a>
+</div></header>
+
+<main id="top">
+<section class="band"><div class="wrap">
+  <div class="hero-grid">
+    <h1>Hire people who have <em>already</em> done the work.</h1>
+    <div>
+      <p class="lead">No résumé guesswork. No whiteboard puzzles. Every engineer, analyst and domain expert we place has solved real tasks in a hands-on lab, been measured on how they use AI, and comes with a proof sheet you can read.</p>
+      <div class="ctas"><a class="btn" href="#start">Get proven finalists</a><a class="btn line" href="#experts">Get certified</a></div>
+    </div>
+  </div>
+
+  <div class="desk">
+    <div class="index" role="tablist" aria-label="Sample proof sheets" id="index"></div>
+    <article class="slip" role="tabpanel" aria-live="polite">
+      <div class="stamp" id="stamp">PROVEN</div>
+      <div class="who"><div class="mono" id="mono">AP</div><div><h3 id="nm">Ada P.</h3><p id="rl">Platform engineer</p></div></div>
+      <div class="cols" id="cols"></div>
+      <div class="receipts">
+        <div><div class="side"><h4>Lab receipts</h4></div><ul class="rlist" id="labs"></ul></div>
+        <div class="side">
+          <h4>AI use during the lab<span class="rv">needs a standard metric</span></h4>
+          <div class="ai"><b id="gv">1 prompt</b><span id="gs">1,030 AI tokens</span></div>
+          <dl class="kv">
+            <dt>Integrity check</dt><dd id="trust">100/100</dd>
+            <dt>Re-checked<span class="rv">needs data</span></dt><dd id="rc">Not tracked yet</dd>
+            <dt>Available<span class="rv">needs data</span></dt><dd id="av">Not tracked yet</dd>
+          </dl>
+        </div>
+      </div>
+      <p class="slipfoot" id="ctx">Real results from sandbox demo runs with fictional candidates, as of Dec 3, 2026.</p>
+    </article>
+  </div>
+</div></section>
+
+<section class="band ink" id="hire"><div class="wrap">
+  <h2>One proven talent pool. Two ways in.</h2>
+  <p class="lead">Start with a permanent hire or a contract team. Either way, you only meet people whose skills are already on paper.</p>
+  <div class="split">
+    <div><h3>Companies hiring AI-skilled people</h3>
+      <ul><li>3 to 5 proven finalists, usually within 5 business days<span class="rv">target</span></li><li>Every finalist's full proof sheet, shared with your team</li><li>Permanent or contract, with a 90-day skills guarantee<span class="rv">terms to confirm</span></li></ul>
+      <a class="btn" href="#start">Request finalists</a></div>
+    <div><h3>AI teams and labs</h3>
+      <ul><li>Domain experts for training data, evaluation and red-teaming</li><li>Per-expert proof and re-checks on a schedule</li><li>Hourly or project pricing, with quality reporting on every batch</li></ul>
+      <a class="btn line" href="#start">Build an expert team</a></div>
+  </div>
+</div></section>
+
+<section class="band" id="verify"><div class="wrap">
+  <h2>Five steps between a sign-up and your shortlist.</h2>
+  <p class="lead">Swipe or use the arrows. Clients can open any step of any finalist's proof sheet.</p>
+  <div class="steps" id="steps">
+    <div class="step"><span class="n">01</span><h3>Test</h3><p>Role-specific knowledge tests on the skills the job needs.</p></div>
+    <div class="step"><span class="n">02</span><h3>Lab</h3><p>Hands-on tasks in a real environment, with AI tools allowed and measured.</p></div>
+    <div class="step"><span class="n">03</span><h3>Measure</h3><p>Score, time, AI use and integrity signals compared with peers.</p></div>
+    <div class="step"><span class="n">04</span><h3>Certify</h3><p>A portable proof sheet the person keeps, re-checked on a schedule.</p></div>
+    <div class="step"><span class="n">05</span><h3>Place</h3><p>Matched to your role and backed by our 90-day guarantee.</p></div>
+  </div>
+  <div class="stepnav"><button type="button" id="prev" aria-label="Previous step">←</button><button type="button" id="next" aria-label="Next step">→</button></div>
+</div></section>
+
+<section class="band" id="talent" style="padding-top:0"><div class="wrap">
+  <h2>Proven people, ready now.</h2>
+  <p class="lead">Anonymized sample profiles. Clients see full proof sheets after intake.<span class="rv">illustrative: live pool is 9 entry-level people today</span></p>
+  <div class="grid3" id="cards"></div>
+</div></section>
+
+<section class="band" style="background:var(--paper);border-block:2px solid var(--ink)"><div class="wrap">
+  <h2>What you get, side by side.</h2>
+  <div class="switch" role="group" aria-label="Compare"><button type="button" aria-pressed="true" data-v="us">With Proofwork</button><button type="button" aria-pressed="false" data-v="them">Typical AI staffing</button></div>
+  <ul class="cmp us" id="cmp"></ul>
+</div></section>
+
+<section class="band" id="pricing"><div class="wrap">
+  <h2>Pricing you can work out yourself.<span class="rv">proposed</span></h2>
+  <p class="lead">Set against market norms of 20 to 25% contingency fees and 30 to 40% contract markups.</p>
+  <div class="calc">
+    <div class="card"><label for="sal">First-year salary of the hire</label><input id="sal" type="range" min="40000" max="250000" step="5000" value="120000"><div class="big" id="salv">$120,000</div><span class="small" style="color:var(--mute)">Drag to try a different salary.</span></div>
+    <div class="card"><span>Proofwork fee at 18%</span><div class="big" id="fee">$21,600</div><div class="save" id="save">$4,800 less than a typical 22% agency fee</div><span style="color:var(--mute);font-size:14px">Paid only when your hire starts. 90-day skills guarantee.</span></div>
+  </div>
+  <div class="plans">
+    <div class="card"><h3>Permanent placement</h3><b>18%</b><p>of first-year salary, on start date.</p></div>
+    <div class="card"><h3>Contract and expert teams</h3><b>From $65/hr</b><p>Experts see their pay rate before they accept.</p></div>
+    <div class="card"><h3>Proven talent subscription</h3><b>$4,500/mo</b><p>Ongoing access, 2 placements a quarter included.</p></div>
+  </div>
+</div></section>
+
+<section class="band ink" id="proof"><div class="wrap">
+  <h2>Every case study, measured the same four ways.</h2>
+  <p class="lead">We publish one for each approved placement, compared with the client's own baseline. Testimonials appear only once real clients approve them.</p>
+  <div class="metrics" style="border-color:#fff">
+    <div><b>Time to shortlist</b><span style="color:#b9d6e0">Days from intake to proven finalists</span></div>
+    <div><b>Interviews per offer</b><span style="color:#b9d6e0">How many interviews it took</span></div>
+    <div><b>90-day retention</b><span style="color:#b9d6e0">Placements still in role</span></div>
+    <div><b>Score vs performance</b><span style="color:#b9d6e0">Manager rating against the proof sheet</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="experts"><div class="wrap">
+  <h2>For experts: prove it once, get paid fairly.</h2>
+  <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))">
+    <div class="card"><h3>Free certification</h3><p>A proof sheet you keep and can share anywhere, with feedback on every assessment and retakes.</p></div>
+    <div class="card"><h3>Published pay</h3><p>$40 to $150/hr depending on field, shown before you accept any project.<span class="rv">sample</span></p></div>
+    <div class="card"><h3>Fair-work pledge</h3><p>Paid for all required work, no webcam surveillance during paid work<span class="rv">to confirm</span>, correct classification via our payroll partner<span class="rv">partner to choose</span>.</p></div>
+  </div>
+  <div class="ctas"><a class="btn" href="#start">Start certification</a></div>
+</div></section>
+
+<section class="band" id="trust" style="background:var(--paper);border-top:2px solid var(--ink)"><div class="wrap">
+  <h2>Trust and privacy.</h2>
+  <div class="split" style="margin-top:20px">
+    <div><h3>Your data</h3><p>Assessment results are shared only with clients you apply to. Export or delete your record any time.</p></div>
+    <div><h3>Fair hiring</h3><p>A person makes every hiring decision. Assessments are role-based and reviewed for adverse impact.<span class="rv">confirm audit process</span></p></div>
+  </div>
+</div></section>
+
+<section class="band ink" id="start"><div class="wrap">
+  <h2>Tell us the role. Meet proven finalists this week.</h2>
+  <p class="lead">A talent strategist replies within one business day.</p>
+  <form id="f" novalidate>
+    <label>Work email<input id="em" type="email" placeholder="name@company.com"></label>
+    <label>Company<input id="co"></label>
+    <label>Role to fill<input id="ro" placeholder="e.g. Platform engineer"></label>
+    <label>Type<select id="ty"><option>Permanent hire</option><option>Contract team</option><option>Expert team for AI training</option></select></label>
+    <label class="chk"><input id="ok" type="checkbox"> I agree to the processing of my data under the <a href="#trust">Privacy Policy</a> (Colombia Ley 1581 and GDPR rights apply).</label>
+    <div class="full"><button class="btn" type="submit">Request proven finalists</button></div>
+  </form>
+</div></section>
+</main>
+
+<footer class="band" style="padding-block:32px"><div class="wrap">
+  <div><b>Proofwork</b>. AI staffing with the proof attached.<br>hello@proofwork.example · +1 555 0142</div>
+  <div><a href="#hire">Hire</a> · <a href="#verify">How we verify</a> · <a href="#pricing">Pricing</a> · <a href="#experts">Experts</a> · <a href="#trust">Privacy Policy</a><br>Company address<span class="rv">to add</span></div>
+</div></footer>
+
+<script>
+{
+const people=[
+ {i:"AP",n:"Ada P.",r:"Platform engineer · demo candidate",tab:"Kubernetes",s:[["Knowledge test",92,70],["Hands-on lab",100,70],["Abstract reasoning",84,70]],l:[["Run a Pod","7.6 min · 1 attempt · 100% of pool passed",100],["Expose it with a Service","15.2 min · 1 attempt · 100% of pool passed",100],["Scale a Deployment","22.8 min · 2 attempts · 80% of pool passed",100],["A ConfigMap","30.4 min · 1 attempt · 40% of pool passed",100],["Resource limits","38.0 min · 1 attempt · 40% of pool passed",100]],g:"1 prompt",gs:"1,030 AI tokens across the lab",t:"100/100",ctx:"Lab score 100, 90th percentile of 5 takers (median 80, cutoff 60). Real results from sandbox demo runs with fictional candidates, as of Dec 3, 2026."},
+ {i:"JP",n:"Jonas P.",r:"Data analyst · demo candidate",tab:"SQL",s:[["Knowledge test",90,70],["Hands-on lab",100,60],["Pattern recognition",74,70]],l:[["Select all users","4.1 min · 1 attempt",100],["Developers only","8.2 min · 1 attempt",100],["Join users and orders","12.3 min · 1 attempt",100],["Orders per user","16.4 min · 2 attempts",100],["Total revenue","20.5 min · 1 attempt",100]],g:"1 prompt",gs:"670 AI tokens across the lab",t:"100/100",ctx:"Lab score 100; pool too small for a percentile (3 takers). Real results from sandbox demo runs with fictional candidates, as of Dec 3, 2026."}];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+$("index").innerHTML=people.map((p,k)=>`<button role="tab" aria-selected="${k==0}" data-k="${k}">${esc(p.n)}<small>${esc(p.r.split(" · ")[0])} · ${esc(p.tab)}</small></button>`).join("");
+function show(k){
+ const p=people[k];
+ $("mono").textContent=p.i;$("nm").textContent=p.n;$("rl").textContent=p.r;
+ $("cols").innerHTML=p.s.map(x=>`<div class="col"><b>${x[1]}</b><span>${esc(x[0])}</span><i class="${x[1]>=x[2]?"pass":""}">${x[1]>=x[2]?"Passed":"Below"} the ${x[2]} cutoff</i></div>`).join("");
+ $("labs").innerHTML=p.l.map(x=>`<li><div>${esc(x[0])}<small>${esc(x[1])}</small></div><span class="v">${x[2]}</span></li>`).join("");
+ $("gv").textContent=p.g;$("gs").textContent=p.gs;$("trust").textContent=p.t;$("ctx").textContent=p.ctx;
+ document.querySelectorAll("#index button").forEach(b=>b.setAttribute("aria-selected",b.dataset.k==k));
+ const st=$("stamp");st.style.animation="none";void st.offsetWidth;st.style.animation="";
+}
+$("index").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.dataset.k)});
+show(0);
+const steps=$("steps");
+const go=d=>{const w=steps.querySelector(".step").offsetWidth+16;steps.scrollBy({left:d*w,behavior:"smooth"})};
+$("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);
+steps.addEventListener("keydown",e=>{if(e.key=="ArrowRight")go(1);if(e.key=="ArrowLeft")go(-1)});steps.tabIndex=0;
+$("cards").innerHTML=[["Senior ML engineer","Python, LLM evals",92,"Bogotá · available in 2 weeks"],["Analytics engineer","SQL, dbt, statistics",95,"Mexico City · available now"],["Clinical expert","Internal medicine, model grading",94,"Madrid · 10 hrs/week"],["Full-stack engineer","TypeScript, AI agents",89,"Buenos Aires · available now"],["Legal expert","Contracts, model evaluation",90,"Lima · 15 hrs/week"],["Data scientist","Forecasting, Python",87,"Medellín · available in 1 week"]].map(c=>`<div class="card"><div class="top"><h3>${esc(c[0])}</h3><span class="s">${c[2]}</span></div><p>${esc(c[1])}</p><p>${esc(c[3])}</p></div>`).join("");
+const rows=[["How skills are checked","Tests plus hands-on labs, results shared with you","A private AI interview or a one-time test"],["AI fluency","Measured from real lab work","Not measured"],["Freshness","Re-checked on a schedule","Checked once at sign-up"],["If the hire falls short","90-day skills guarantee","Replacement search, if any"],["Pricing and expert pay","Published rates and pay ranges","Not published"]];
+function cmp(v){$("cmp").className="cmp "+v;$("cmp").innerHTML=rows.map(r=>`<li><b>${esc(r[0])}</b><span>${esc(v=="us"?r[1]:r[2])}</span></li>`).join("");document.querySelectorAll(".switch button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==v))}
+document.querySelectorAll(".switch button").forEach(b=>b.onclick=()=>cmp(b.dataset.v));cmp("us");
+const fmt=n=>"$"+Math.round(n).toLocaleString("en-US");
+function calc(){const s=+$("sal").value;$("salv").textContent=fmt(s);$("fee").textContent=fmt(s*.18);$("save").textContent=fmt(s*.04)+" less than a typical 22% agency fee"}
+$("sal").addEventListener("input",calc);calc();
+$("rvt").addEventListener("click",e=>{const on=document.body.classList.toggle("clean");e.target.textContent=on?"Show review notes":"Hide review notes";e.target.setAttribute("aria-pressed",on)});
+$("f").addEventListener("submit",e=>{
+ e.preventDefault();
+ const em=$("em").value.trim(),co=$("co").value.trim();
+ const old=document.querySelector(".msg");if(old)old.remove();
+ const m=document.createElement("div");m.className="msg";
+ m.textContent=(!em||!co)?"Please add your work email and company.":!$("ok").checked?"Please accept the privacy terms to continue.":`Demo only: nothing was sent. On the live site, ${co} would hear back at ${em} within one business day.`;
+ $("f").appendChild(m);
+});
+}
+</script>
+</body></html>
