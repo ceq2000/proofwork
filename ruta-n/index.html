@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Talento N · Ruta N Medellín</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="description" content="Concept mockup prepared for Ruta N by SkillCertify. Not an official Ruta N website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Ruta N edition of Certero concept B. Same structure and behaviour, Ruta N branding.
+   COLOUR Ruta N: near-black #1e1e1e, deep green #253d36, lime #b8d400, coral #ef6b51, white
+   TYPE Inter Tight 700/800 (stand-in for Neue Haas Grotesk Display) + Source Sans 3 (Ruta N's Source Sans Pro)
+   LANG Spanish first, English toggle (.es / .en spans, html[lang]) */
+:root{--bg:#f3f5ef;--paper:#ffffff;--ink:#1e1e1e;--mute:#4d5a55;--line:#d3dbd4;--lime:#b8d400;--limesoft:#eef5c4;--green:#253d36;--coral:#ef6b51;--deep:#1e1e1e;--r:12px;--r-sm:8px;--bw:1.5px;--gap:24px}
+*{box-sizing:border-box;min-width:0}
+html[lang=es] .en,html[lang=en] .es{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;margin:0;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(36px,4.5vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+.note{background:var(--green);color:#d9e4df;font-size:12.5px;padding:7px max(5vw,16px);display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}
+.note button{font:600 12px "Source Sans 3",sans-serif;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:4px 12px;cursor:pointer;min-height:30px}
+.note button:hover{border-color:var(--lime);color:var(--lime)}
+header{padding:10px max(5vw,16px,env(safe-area-inset-left,0px));background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.logo svg{height:34px;width:auto;display:block;fill:currentColor}
+.logo span{border-left:1px solid var(--line);padding-left:12px;font:700 15px/1.05 "Inter Tight",sans-serif;letter-spacing:-.01em}
+.logo span small{display:block;font:500 11.5px "Source Sans 3",sans-serif;color:var(--mute);letter-spacing:0}
+nav{display:flex;gap:20px;flex-wrap:wrap;margin-left:auto;font-weight:600;font-size:14.5px}
+nav a{text-decoration:none;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--lime)}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px}
+.lang button{all:unset;cursor:pointer;font:700 12px "Inter Tight",sans-serif;padding:0 9px;min-height:28px;display:inline-flex;align-items:center;border-radius:999px;box-sizing:border-box}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--lime)}
+.lang button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;border:var(--bw) solid var(--ink);border-radius:999px;padding:0 20px;font:700 14.5px/1 "Source Sans 3",sans-serif;text-decoration:none;cursor:pointer;min-height:42px;transition:background-color .15s,border-color .15s,color .15s}
+.btn:hover{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.btn.line{background:transparent;color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+h1,h2,h3{font-family:"Inter Tight",sans-serif;letter-spacing:-.015em;margin:0}
+h1{font-size:clamp(30px,4vw,50px);line-height:1.04;font-weight:800;max-width:15ch;letter-spacing:-.025em}
+h1 em{font-style:normal;background:linear-gradient(transparent 58%,var(--lime) 58%,var(--lime) 92%,transparent 92%);padding:0 .06em}
+h2{font-size:clamp(22px,2.3vw,30px);line-height:1.12;font-weight:800;max-width:32ch;margin-bottom:10px;text-wrap:balance}
+h3{font-size:16.5px;font-weight:700;line-height:1.2;margin-bottom:6px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font:700 12px "Inter Tight",sans-serif;text-transform:uppercase;letter-spacing:.08em;margin:0 0 14px}
+.kicker:before{content:"";width:18px;height:3px;background:var(--lime);border-radius:2px}
+.lead{text-wrap:pretty;font-size:16.5px;color:var(--mute);max-width:58ch;margin:0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:48px;align-items:end}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.desk{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:0;margin-top:40px;max-width:1000px;align-items:start}
+.index{display:grid;gap:6px;padding-top:56px}
+.index button{all:unset;cursor:pointer;background:var(--paper);border:var(--bw) solid var(--ink);border-right:0;border-radius:var(--r-sm) 0 0 var(--r-sm);padding:9px 12px;font:700 14.5px "Source Sans 3",sans-serif;min-height:44px;box-sizing:border-box}
+.index button small{display:block;font-weight:400;color:var(--mute);font-size:12.5px}
+.index button[aria-selected=true]{background:var(--ink);color:#fff}
+.index button[aria-selected=true] small{color:var(--lime)}
+.slip{position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:var(--r);padding:clamp(16px,2.2vw,24px);box-shadow:6px 6px 0 var(--lime)}
+.stamp{position:absolute;right:clamp(14px,3vw,34px);top:clamp(14px,2vw,20px);border:2px solid var(--green);color:var(--green);border-radius:6px;padding:3px 8px;font:800 11px "Inter Tight",sans-serif;transform:rotate(8deg);letter-spacing:.04em;background:var(--limesoft)}
+.who{display:flex;gap:12px;align-items:center;padding:0 110px 14px 0;margin:0 calc(-1*clamp(16px,2.2vw,24px));padding-left:clamp(16px,2.2vw,24px);border-bottom:2px dashed var(--line)}
+.mono{width:40px;height:40px;border-radius:50%;background:var(--green);color:var(--lime);display:grid;place-items:center;font:700 14px "Inter Tight",sans-serif;flex:none}
+.who h3{font-size:17px;margin:0;line-height:1.2}
+.who p{margin:0;color:var(--mute);font-size:13.5px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.col{background:var(--bg);border-radius:var(--r-sm);padding:10px 12px}
+.col b{display:block;font:800 24px/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.col span{font-size:13px;color:var(--mute);display:block}
+.col i{display:block;font-style:normal;font-size:12.5px;margin-top:2px}
+.col i.pass{color:#3d6b00;font-weight:600}
+.receipts{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;margin-top:18px}
+.rlist{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.35}
+.rlist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.rlist li small{display:block;color:var(--mute);font-size:12.5px}
+.rlist .v{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;align-self:center}
+.side h4{margin:0 0 6px;font:700 11px "Inter Tight",sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.07em}
+.side h4 .rv,.who .rv{text-transform:none;letter-spacing:0}
+.ai{background:var(--bg);border-radius:var(--r-sm);padding:10px 12px;margin-bottom:10px;border-left:3px solid var(--lime)}
+.ai b{font:800 20px/1.1 "Inter Tight",sans-serif;display:block}
+.ai span{font-size:13px;color:var(--mute)}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:13.5px}
+.kv dd{margin:0;font-weight:700;text-align:right}
+.kv dt{color:var(--mute)}
+.slipfoot{margin:14px 0 0;font-size:12.5px;color:var(--mute)}
+.allies{background:var(--paper);border-block:1px solid var(--line);padding:18px max(5vw,16px)}
+.allies .wrap{display:flex;gap:10px 22px;align-items:center;flex-wrap:wrap}
+.allies p{margin:0;font-size:13.5px;color:var(--mute);max-width:30ch;line-height:1.4}
+.allies ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px;font:700 15px "Inter Tight",sans-serif;letter-spacing:-.01em;color:#3a3a3a}
+.ink{background:var(--deep);color:#fff}
+.ink.green{background:var(--green)}
+.ink .lead{color:#c9d3ce}
+.ink .kicker:before{background:var(--lime)}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:var(--gap);border:var(--bw) solid currentColor;border-radius:var(--r);overflow:hidden}
+.ink .split{border-color:rgba(255,255,255,.35)}
+.split>div{padding:clamp(18px,2.2vw,24px);display:flex;flex-direction:column;align-items:flex-start}
+.split>div+div{border-left:var(--bw) solid currentColor}
+.ink .split>div+div{border-color:rgba(255,255,255,.35)}
+.split ul{padding-left:18px;margin:10px 0 20px;font-size:15px;flex:1}
+.split li{margin:5px 0}
+.split li::marker{color:var(--lime)}
+.split p{margin:6px 0 0;font-size:15px;color:var(--mute)}
+.split .btn{margin-top:auto}
+.ink .split p{color:#c9d3ce}
+.ink .btn{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.ink .btn:hover{background:#fff;border-color:#fff}
+.ink .btn.line{background:transparent;color:#fff;border-color:#fff}
+.ink .btn.line:hover{background:#fff;color:var(--ink)}
+.steps{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:2px;padding:2px 2px 12px;margin-top:var(--gap)}
+.step{flex:0 0 min(78%,240px);scroll-snap-align:start;background:var(--paper);border:var(--bw) solid var(--ink);border-radius:var(--r);padding:16px 16px 18px;display:flex;flex-direction:column}
+.step .n{font:800 13px/1 "Inter Tight",sans-serif;color:var(--green);letter-spacing:.04em;margin-bottom:14px;padding-bottom:10px;border-bottom:1px dashed var(--line);display:flex;align-items:center;gap:8px}
+.step .n:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--lime)}
+.step p{margin:2px 0 0;color:var(--mute);font-size:14.5px;line-height:1.5}
+.stepnav{display:flex;gap:10px;margin-top:12px}
+.stepnav button{width:44px;height:44px;border-radius:50%;border:var(--bw) solid var(--ink);background:var(--paper);font:600 20px "Source Sans 3",sans-serif;cursor:pointer;color:var(--ink)}
+.stepnav button:hover{background:var(--lime)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:var(--gap)}
+.card{background:var(--paper);border:var(--bw) solid var(--ink);border-radius:var(--r);padding:16px 18px}
+.card .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.card .s{font:800 20px/1 "Inter Tight",sans-serif;color:var(--green);font-variant-numeric:tabular-nums;background:var(--limesoft);border-radius:6px;padding:3px 6px}
+.card .top h3{margin:0}
+#cards .card p+p{font-size:13.5px;margin-top:4px}
+.card p{margin:8px 0 0;font-size:14.5px;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.stats div{border-top:3px solid var(--lime);padding-top:10px}
+.stats b{display:block;font:800 clamp(24px,2.6vw,32px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em}
+.stats span{font-size:14px;color:var(--mute);display:block;margin-top:4px;line-height:1.4}
+.src{font-size:12.5px;color:var(--mute);margin:10px 0 0}
+.switch{display:inline-flex;border:var(--bw) solid var(--ink);border-radius:999px;padding:3px;margin-top:20px;background:var(--paper)}
+.switch button{all:unset;cursor:pointer;padding:0 16px;border-radius:999px;font:700 14.5px "Source Sans 3",sans-serif;min-height:36px;display:inline-flex;align-items:center;box-sizing:border-box}
+.switch button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.switch button[aria-pressed=true]{background:var(--ink);color:var(--lime)}
+.cmp{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:0;border:var(--bw) solid var(--ink);border-radius:var(--r);overflow:hidden;background:var(--paper)}
+.cmp li{display:grid;grid-template-columns:minmax(0,14rem) minmax(0,1fr);gap:16px;padding:12px 16px;font-size:15px}
+.cmp li+li{border-top:1px solid var(--line)}
+.cmp li b{font-weight:700}
+.cmp.us li span{color:var(--ink);font-weight:500}
+.cmp.them li span{color:var(--mute)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:var(--gap);align-items:stretch}
+.calc .card{display:flex;flex-direction:column;gap:10px}
+.calc label,.calc .card>span:first-child{font-size:13.5px;font-weight:700;color:var(--mute)}
+input[type=range]{width:100%;accent-color:var(--green);min-height:32px}
+.big{font:800 clamp(24px,2.4vw,30px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.save{background:var(--limesoft);border-radius:var(--r-sm);padding:10px 12px;font-weight:700;font-size:14.5px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.plans .card h3{font-size:14.5px;color:var(--mute);font-family:"Source Sans 3",sans-serif;font-weight:700;letter-spacing:0;margin:0}
+.plans .card p{margin-top:2px}
+.plans .card b{font:800 22px/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;display:block;margin:6px 0 0}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;margin-top:var(--gap);border-top:var(--bw) solid var(--lime)}
+.metrics div{padding:16px 0 0}
+.metrics b{display:block;font:700 16.5px/1.25 "Inter Tight",sans-serif;margin-bottom:4px}
+.metrics span{font-size:14.5px;color:#c9d3ce}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;margin-top:var(--gap);max-width:880px}
+label{font-size:13.5px;display:grid;gap:6px;font-weight:700}
+label.chk{display:flex;gap:10px;align-items:flex-start;grid-column:1/-1;font-weight:400;font-size:14px;line-height:1.5}
+label.chk input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--lime)}
+input:not([type]),input[type=email],select{font:16px "Source Sans 3",sans-serif;padding:10px 14px;border:var(--bw) solid rgba(255,255,255,.5);border-radius:var(--r-sm);background:rgba(255,255,255,.05);color:#fff;min-height:44px}
+input:not([type]):hover,input[type=email]:hover,select:hover{border-color:var(--lime)}
+input::placeholder{color:#97a59f}
+select option{color:#1e1e1e}
+form .full{grid-column:1/-1}
+.msg{grid-column:1/-1;background:var(--limesoft);color:var(--ink);border-radius:var(--r-sm);padding:10px 14px;font-size:14.5px;font-weight:600}
+footer{font-size:13.5px;color:#c9d3ce;background:var(--deep);line-height:1.7}
+footer b{color:#fff}
+footer a{color:#fff;text-underline-offset:3px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-start}
+footer .logo{color:#fff}
+footer .logo svg{height:40px}
+.mock{border-top:1px solid rgba(255,255,255,.15);margin-top:22px;padding-top:12px;font-size:12px;color:#97a59f}
+.rv{display:inline-block;background:#fde3dc;color:#9a2f18;font:600 11px "Source Sans 3",sans-serif;border-radius:999px;padding:0 7px;margin-left:5px;white-space:nowrap;vertical-align:middle;line-height:1.6}
+body.clean .rv{display:none}
+@media(max-width:900px){.hero-grid,.receipts,.calc{grid-template-columns:minmax(0,1fr)}.hero-grid{gap:16px}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics div{padding-bottom:4px}.desk{grid-template-columns:minmax(0,1fr);margin-top:32px}.index{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 12px}.index button{border-right:var(--bw) solid var(--ink);border-radius:999px;padding:0 16px;display:inline-flex;align-items:center}.index button small{display:none}.receipts{gap:18px}nav{display:none}.lang{margin-left:auto}}
+@media(max-width:640px){body{font-size:15px}.lead{font-size:15.5px}header .wrap{gap:10px}.logo svg{height:28px}.logo span{font-size:13.5px}.logo span small{display:none}header .btn{display:none}.note{padding-block:6px;gap:6px 12px}.note button{min-height:44px}.lang button{min-height:36px;padding:0 11px}.btn{min-height:44px}.grid3,.plans,.stats{grid-template-columns:minmax(0,1fr)}.stats{gap:14px}.plans .card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:12px}.plans .card b{grid-column:2;grid-row:1;margin:0;font-size:18px}.plans .card p{grid-column:1/-1}.split{grid-template-columns:minmax(0,1fr)}.split>div+div{border-left:0;border-top:var(--bw) solid currentColor}.cols{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.col{padding:8px}.col b{font-size:20px}.col span,.col i{font-size:11.5px;line-height:1.35}.who{padding-right:96px}.cmp li{grid-template-columns:minmax(0,1fr);gap:2px;padding:11px 14px}.switch{display:flex;width:100%}.switch button{flex:1;justify-content:center;min-height:44px;padding:0 10px;font-size:14px}form{grid-template-columns:minmax(0,1fr)}form .full .btn{width:100%}.slip{box-shadow:4px 4px 0 var(--lime)}.metrics{gap:0 16px}.metrics b{font-size:15px}.metrics span{font-size:13.5px}.ctas .btn{flex:1 1 auto}.allies p{max-width:none}}
+@media(min-width:1000px){.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible;padding:0}.stepnav{display:none}}
+.sum{margin:4px 0 0;font-size:15px;opacity:.85}
+@media(min-width:1000px){.mob{display:none}}
+@media(prefers-reduced-motion:no-preference){.stamp{animation:thud .5s ease-out both}@keyframes thud{from{transform:rotate(8deg) scale(1.6);opacity:0}to{transform:rotate(8deg) scale(1);opacity:1}}}
+</style>
+</head><body class="clean">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="rutan" viewBox="0 0 136.3 72"><polygon points="6.91 71.33 5.19 71.33 2.54 65.41 2.54 71.33 .55 71.33 .55 61.84 2.62 61.84 6.03 69.97 9.27 61.84 11.32 61.84 11.32 71.33 9.34 71.33 9.34 65.41 6.91 71.33"/><polygon points="26.48 63.08 22.05 63.08 22.05 65.67 25.57 65.67 25.57 66.89 22.05 66.89 22.05 70.1 26.67 70.1 26.67 71.33 20.06 71.33 20.06 61.84 26.48 61.84 26.48 63.08"/><path d="M36.95,63.07v7.04h.6c.57,0,1.08-.07,1.56-.23.48-.14.88-.37,1.23-.67.35-.3.62-.69.81-1.14.21-.46.3-1,.3-1.62,0-.44-.08-.85-.21-1.26-.13-.4-.35-.77-.64-1.08-.3-.31-.68-.57-1.16-.75-.48-.19-1.06-.29-1.76-.29h-.74ZM37.82,61.84c1.04,0,1.92.12,2.65.37.73.25,1.32.58,1.78,1,.45.43.79.92,1,1.47.2.57.3,1.15.3,1.78,0,.45-.04.87-.12,1.28-.09.4-.23.78-.42,1.15-.19.36-.44.69-.74.99-.31.3-.67.56-1.1.78-.43.22-.93.39-1.49.51-.57.12-1.21.18-1.93.18h-2.77v-9.49h2.85Z"/><polygon points="58.56 63.08 54.13 63.08 54.13 65.67 57.65 65.67 57.65 66.89 54.13 66.89 54.13 70.1 58.74 70.1 58.74 71.33 52.14 71.33 52.14 61.84 58.56 61.84 58.56 63.08"/><polygon points="73.92 71.33 67.03 71.33 67.03 61.84 69.03 61.84 69.03 70.1 73.92 70.1 73.92 71.33"/><polygon points="88.73 71.33 81.85 71.33 81.85 61.84 83.84 61.84 83.84 70.1 88.73 70.1 88.73 71.33"/><path d="M96.65,61.84h2v9.49h-2v-9.49ZM96.15,60.56l2.48-2.59,1.37,1.26-3.06,1.98-.79-.64Z"/><polygon points="109.25 64.54 109.25 71.33 107.26 71.33 107.26 61.84 109.14 61.84 113.95 68.66 113.95 61.84 115.95 61.84 115.97 71.33 114.09 71.33 109.25 64.54"/><path d="M109.55,41.87c0,3.36-1.52,4.93-4.79,4.93h-13.47c-3.27,0-4.79-1.33-4.79-4.21v-1.61c0-2.78,1.53-4.07,4.78-4.07h18.27v4.96ZM116.85,29.34v-4.91c0-8.29-4.06-12.5-12.08-12.5h-30.19V.06l-7.27-.06v11.92h-13.52v30.09c0,3.27-1.53,4.78-4.78,4.78h-13.54c-3.26,0-4.78-1.57-4.78-4.93V11.92h-7.27v29.94c0,8.29,4.05,12.5,12.03,12.5h13.55c8.03,0,12.1-4.15,12.1-12.35v-22.53h6.2v34.88h7.27V19.49h30.19c3.26,0,4.78,1.57,4.78,4.94v4.91h-18.27c-8.02,0-12.08,3.92-12.08,11.64v1.61c0,7.82,4.06,11.78,12.1,11.78h13.47c8.03,0,12.09-4.21,12.09-12.5v-4.96h11.99l7.46-7.57h-19.45ZM.43,24.42v29.94h7.26v-29.94c0-3.37,1.52-4.94,4.78-4.94h7.92v-7.56h-7.92C4.48,11.92.43,16.13.43,24.42"/><path d="M134.48,7.58l.95.31c-.58,1.47-1.25,2.55-2.02,3.24-.78.69-1.57,1.04-2.36,1.04-.68,0-1.19-.2-1.57-.57-.38-.39-.57-.9-.57-1.53,0-.56.18-1.48.53-2.72.51-1.87.8-3.02.89-3.46.09-.43.14-.79.14-1.05,0-.3-.08-.54-.21-.7-.14-.18-.32-.25-.53-.25-.38,0-.79.16-1.23.49-.72.54-1.4,1.34-2.04,2.42-.65,1.08-1.12,2.19-1.44,3.34l-1.02,3.78-3.11.13,2.43-9.42c.02-.1.03-.19.03-.28,0-.24-.08-.42-.25-.54-.16-.13-.49-.19-.95-.19h-.62l.17-1.12,5.08-.23-.9,3.93c1.73-2.73,3.43-4.07,5.08-4.07.75,0,1.36.23,1.84.71.48.49.71,1.09.71,1.82,0,.58-.11,1.3-.32,2.14l-1.07,4.14c-.2.65-.3,1.07-.3,1.24,0,.12.04.22.09.27.07.06.15.1.26.1.26,0,.55-.16.85-.49.49-.56.98-1.38,1.46-2.46"/></symbol></svg>
+
+<div class="note"><span class="es">Maqueta conceptual preparada para Ruta N por SkillCertify. No es un sitio oficial de Ruta N.</span><span class="en">Concept mockup prepared for Ruta N by SkillCertify. Not an official Ruta N website.</span><button id="rvt" type="button" aria-pressed="true"><span class="es">Ver notas de revisión</span><span class="en">Show review notes</span></button></div>
+<header><div class="wrap">
+  <a class="logo" href="#top" aria-label="Ruta N Medellín · Talento N"><svg viewBox="0 0 136.3 72" role="img" aria-hidden="true"><use href="#rutan"/></svg><span>Talento N<small class="es">Staffing con evidencia</small><small class="en">Staffing with proof</small></span></a>
+  <nav><a href="#hire"><span class="es">Contratar</span><span class="en">Hire</span></a><a href="#verify"><span class="es">Cómo certificamos</span><span class="en">How we certify</span></a><a href="#talent"><span class="es">Talento</span><span class="en">Talent</span></a><a href="#pricing"><span class="es">Tarifas</span><span class="en">Pricing</span></a><a href="#experts"><span class="es">Certifícate</span><span class="en">Get certified</span></a><a href="#trust"><span class="es">Confianza</span><span class="en">Trust</span></a></nav>
+  <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-l="es" aria-pressed="true">ES</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+  <a class="btn" href="#start"><span class="es">Solicitar talento</span><span class="en">Request talent</span></a>
+</div></header>
+
+<main id="top">
+<section class="band"><div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <p class="kicker"><span class="es">Un programa de Ruta N · Medellín</span><span class="en">A Ruta N program · Medellín</span></p>
+      <h1><span class="es">Contrata talento de Medellín que <em>ya</em> demostró su trabajo.</span><span class="en">Hire Medellín talent that has <em>already</em> proven the work.</span></h1>
+    </div>
+    <div>
+      <p class="lead"><span class="es">Ruta N certifica el talento tecnológico de la ciudad con laboratorios prácticos en la plataforma SkillCertify. Cada ingeniero, analista y experto que conectamos con tu empresa llega con una hoja de evidencia que puedes leer: pruebas, laboratorios y uso de IA medido.</span><span class="en">Ruta N certifies the city's tech talent with hands-on labs on the SkillCertify platform. Every engineer, analyst and domain expert we connect with your company comes with an evidence sheet you can read: tests, labs and measured AI use.</span></p>
+      <div class="ctas"><a class="btn" href="#start"><span class="es">Recibir finalistas certificados</span><span class="en">Get certified finalists</span></a><a class="btn line" href="#experts"><span class="es">Certifícate gratis</span><span class="en">Get certified free</span></a></div>
+    </div>
+  </div>
+
+  <div class="desk">
+    <div class="index" role="tablist" aria-label="Hojas de evidencia de ejemplo" id="index"></div>
+    <article class="slip" role="tabpanel" aria-live="polite">
+      <div class="stamp" id="stamp">CERTIFICADO</div>
+      <div class="who"><div class="mono" id="mono">VR</div><div><h3 id="nm">Valentina R.</h3><p id="rl"></p></div></div>
+      <div class="cols" id="cols"></div>
+      <div class="receipts">
+        <div><div class="side"><h4><span class="es">Evidencia del laboratorio</span><span class="en">Lab receipts</span></h4></div><ul class="rlist" id="labs"></ul></div>
+        <div class="side">
+          <h4><span class="es">Uso de IA en el laboratorio</span><span class="en">AI use during the lab</span><span class="rv"><span class="es">falta métrica estándar</span><span class="en">needs a standard metric</span></span></h4>
+          <div class="ai"><b id="gv">1 prompt</b><span id="gs"></span></div>
+          <dl class="kv">
+            <dt><span class="es">Verificación de integridad</span><span class="en">Integrity check</span></dt><dd id="trust">100/100</dd>
+            <dt><span class="es">Re-certificado</span><span class="en">Re-checked</span><span class="rv"><span class="es">faltan datos</span><span class="en">needs data</span></span></dt><dd><span class="es">Aún sin seguimiento</span><span class="en">Not tracked yet</span></dd>
+            <dt><span class="es">Disponible</span><span class="en">Available</span><span class="rv"><span class="es">faltan datos</span><span class="en">needs data</span></span></dt><dd><span class="es">Aún sin seguimiento</span><span class="en">Not tracked yet</span></dd>
+          </dl>
+        </div>
+      </div>
+      <p class="slipfoot" id="ctx"></p>
+    </article>
+  </div>
+</div></section>
+
+<section class="allies" aria-label="Aliados"><div class="wrap">
+  <p><span class="es">Respaldado por la Alcaldía de Medellín, patrocinadores y la red de aliados con la que Ruta N ya forma talento.</span><span class="en">Backed by the City of Medellín, sponsors and the partner network Ruta N already trains talent with.</span><span class="rv"><span class="es">patrocinio por confirmar</span><span class="en">sponsorship to confirm</span></span></p>
+  <ul><li>Alcaldía de Medellín</li><li>Google</li><li>Platzi</li><li>SoftServe</li><li>N-iX</li><li>Generation</li><li>C4IR Medellín</li><li>SkillCertify</li></ul>
+</div></section>
+
+<section class="band ink" id="hire"><div class="wrap">
+  <p class="kicker"><span class="es">Para empresas</span><span class="en">For companies</span></p>
+  <h2><span class="es">Un solo talento certificado. Dos formas de contratarlo.</span><span class="en">One certified talent pool. Two ways in.</span></h2>
+  <p class="lead"><span class="es">Empresas de Medellín, de Estados Unidos y del mundo contratan aquí: por contratación directa o con equipos por proyecto. En ambos casos solo conoces a personas cuyas habilidades ya están demostradas.</span><span class="en">Companies in Medellín, the US and around the world hire here: permanent hires or project teams. Either way, you only meet people whose skills are already proven.</span></p>
+  <div class="split">
+    <div><h3><span class="es">Empresas que contratan talento con IA</span><span class="en">Companies hiring AI-skilled people</span></h3>
+      <p class="sum"><span class="es">Contratación directa o equipos por contrato, con la evidencia en la mano antes de la primera entrevista.</span><span class="en">Permanent hires and contract teams, with the proof in hand before the first interview.</span></p>
+      <ul><li><span class="es">De 3 a 5 finalistas certificados, normalmente en 5 días hábiles</span><span class="en">3 to 5 certified finalists, usually within 5 business days</span><span class="rv"><span class="es">meta</span><span class="en">target</span></span></li><li><span class="es">La hoja de evidencia completa de cada finalista, para todo tu equipo</span><span class="en">Every finalist's full evidence sheet, shared with your team</span></li><li><span class="es">Directo o por contrato, con garantía de habilidades de 90 días</span><span class="en">Permanent or contract, with a 90-day skills guarantee</span><span class="rv"><span class="es">términos por confirmar</span><span class="en">terms to confirm</span></span></li><li><span class="es">Zona horaria de EE. UU., inglés verificado y un aliado local: Ruta N</span><span class="en">US time zones, verified English and a local partner: Ruta N</span></li></ul>
+      <a class="btn" href="#start"><span class="es">Solicitar finalistas</span><span class="en">Request finalists</span></a></div>
+    <div><h3><span class="es">Equipos de IA y laboratorios</span><span class="en">AI teams and labs</span></h3>
+      <p class="sum"><span class="es">Expertos de dominio verificados para entrenar y evaluar modelos de IA, con evidencia detrás de cada experto y cada lote.</span><span class="en">Vetted domain experts for AI training and evaluation, with proof behind every expert and every batch.</span></p>
+      <ul><li><span class="es">Expertos para datos de entrenamiento, evaluación y red-teaming</span><span class="en">Domain experts for training data, evaluation and red-teaming</span></li><li><span class="es">Evidencia por experto y re-certificación periódica</span><span class="en">Per-expert proof and re-checks on a schedule</span></li><li><span class="es">Tarifa por hora o por proyecto, con reporte de calidad en cada lote</span><span class="en">Hourly or project pricing, with quality reporting on every batch</span></li></ul>
+      <a class="btn line" href="#start"><span class="es">Armar un equipo experto</span><span class="en">Build an expert team</span></a></div>
+  </div>
+</div></section>
+
+<section class="band" id="verify"><div class="wrap">
+  <p class="kicker"><span class="es">Cómo certificamos</span><span class="en">How we certify</span></p>
+  <h2><span class="es">Cinco pasos entre la inscripción y tu lista de finalistas.</span><span class="en">Five steps between a sign-up and your shortlist.</span></h2>
+  <p class="lead"><span class="mob"><span class="es">Desliza o usa las flechas. </span><span class="en">Swipe or use the arrows. </span></span><span class="es">Las empresas pueden abrir cada paso de la hoja de evidencia de cualquier finalista.</span><span class="en">Clients can open any step of any finalist's evidence sheet.</span></p>
+  <div class="steps" id="steps">
+    <div class="step"><span class="n">01</span><h3><span class="es">Prueba</span><span class="en">Test</span></h3><p><span class="es">Pruebas de conocimiento según las habilidades que pide el cargo.</span><span class="en">Role-specific knowledge tests on the skills the job needs.</span></p></div>
+    <div class="step"><span class="n">02</span><h3><span class="es">Laboratorio</span><span class="en">Lab</span></h3><p><span class="es">Tareas prácticas en un entorno real, con herramientas de IA permitidas y medidas.</span><span class="en">Hands-on tasks in a real environment, with AI tools allowed and measured.</span></p></div>
+    <div class="step"><span class="n">03</span><h3><span class="es">Medición</span><span class="en">Measure</span></h3><p><span class="es">Puntaje, tiempo, uso de IA e integridad, comparados con sus pares.</span><span class="en">Score, time, AI use and integrity signals compared with peers.</span></p></div>
+    <div class="step"><span class="n">04</span><h3><span class="es">Certificación</span><span class="en">Certify</span></h3><p><span class="es">Una hoja de evidencia que la persona conserva, con sello Ruta N y re-certificación periódica.</span><span class="en">A portable evidence sheet the person keeps, Ruta N-stamped and re-checked on a schedule.</span></p></div>
+    <div class="step"><span class="n">05</span><h3><span class="es">Conexión</span><span class="en">Place</span></h3><p><span class="es">Conectamos a la persona con tu cargo, con garantía de 90 días.</span><span class="en">Matched to your role and backed by our 90-day guarantee.</span></p></div>
+  </div>
+  <div class="stepnav"><button type="button" id="prev" aria-label="Anterior / Previous">←</button><button type="button" id="next" aria-label="Siguiente / Next">→</button></div>
+</div></section>
+
+<section class="band" id="talent" style="padding-top:0"><div class="wrap">
+  <p class="kicker"><span class="es">Talento</span><span class="en">Talent</span></p>
+  <h2><span class="es">El talento de Medellín, ahora con evidencia.</span><span class="en">Medellín's talent, now with proof.</span></h2>
+  <p class="lead"><span class="es">Ruta N ya forma a miles de personas en IA, datos y software. Talento N convierte esa formación en habilidades demostradas que una empresa puede contratar.</span><span class="en">Ruta N already trains thousands of people in AI, data and software. Talento N turns that training into proven skills a company can hire.</span></p>
+  <div class="stats">
+    <div><b>+10.000</b><span class="es">personas formadas en habilidades digitales en los primeros ocho meses de 2026</span><span class="en">people trained in digital skills in the first eight months of 2026</span></div>
+    <div><b>+4.000</b><span class="es">certificadas en bootcamps de IA, analítica de datos y productividad</span><span class="en">certified in bootcamps on AI, data analytics and productivity</span></div>
+    <div><b>6.000</b><span class="es">estudiantes de 200 colegios en Generación Tech, la próxima generación</span><span class="en">students from 200 schools in Generación Tech, the next generation</span></div>
+  </div>
+  <p class="src"><span class="es">Fuente: Alcaldía de Medellín, sala de prensa, 2026.</span><span class="en">Source: City of Medellín newsroom, 2026.</span></p>
+  <p class="lead" style="margin-top:28px"><span class="es">Perfiles de ejemplo anonimizados. Las empresas ven las hojas de evidencia completas después de la solicitud.</span><span class="en">Anonymized sample profiles. Clients see full evidence sheets after intake.</span><span class="rv"><span class="es">ilustrativo: el grupo certificado hoy es de 9 personas de nivel inicial</span><span class="en">illustrative: live pool is 9 entry-level people today</span></span></p>
+  <div class="grid3" id="cards"></div>
+</div></section>
+
+<section class="band" style="background:var(--paper);border-block:1px solid var(--line)"><div class="wrap">
+  <h2><span class="es">Lo que recibes, lado a lado.</span><span class="en">What you get, side by side.</span></h2>
+  <div class="switch" role="group" aria-label="Comparar / Compare"><button type="button" aria-pressed="true" data-v="us"><span class="es">Con Talento N</span><span class="en">With Talento N</span></button><button type="button" aria-pressed="false" data-v="them"><span class="es">Staffing tradicional</span><span class="en">Typical staffing</span></button></div>
+  <ul class="cmp us" id="cmp"></ul>
+</div></section>
+
+<section class="band" id="pricing"><div class="wrap">
+  <p class="kicker"><span class="es">Tarifas</span><span class="en">Pricing</span></p>
+  <h2><span class="es">Tarifas que puedes calcular tú mismo.</span><span class="en">Pricing you can work out yourself.</span><span class="rv"><span class="es">propuesta</span><span class="en">proposed</span></span></h2>
+  <p class="lead"><span class="es">Frente a lo habitual en el mercado: 20 a 25% de honorarios de contingencia y 30 a 40% de margen en contratos. Valores en dólares para empresas de todo el mundo.</span><span class="en">Set against market norms of 20 to 25% contingency fees and 30 to 40% contract markups. Shown in US dollars for companies worldwide.</span></p>
+  <div class="calc">
+    <div class="card"><label for="sal"><span class="es">Salario del primer año</span><span class="en">First-year salary of the hire</span></label><input id="sal" type="range" min="20000" max="250000" step="5000" value="60000"><div class="big" id="salv">US$60,000</div><span style="color:var(--mute);font-size:14px"><span class="es">Desliza para probar otro salario.</span><span class="en">Drag to try a different salary.</span></span></div>
+    <div class="card"><span><span class="es">Tarifa Talento N del 18%</span><span class="en">Talento N fee at 18%</span></span><div class="big" id="fee"></div><div class="save" id="save"></div><span style="color:var(--mute);font-size:14px"><span class="es">Se paga solo cuando la persona empieza. Garantía de habilidades de 90 días.</span><span class="en">Paid only when your hire starts. 90-day skills guarantee.</span></span></div>
+  </div>
+  <div class="plans">
+    <div class="card"><h3><span class="es">Contratación directa</span><span class="en">Permanent placement</span></h3><b>18%</b><p><span class="es">del salario del primer año, a la fecha de inicio.</span><span class="en">of first-year salary, on start date.</span></p></div>
+    <div class="card"><h3><span class="es">Equipos por contrato y expertos</span><span class="en">Contract and expert teams</span></h3><b><span class="es">Desde US$35/h</span><span class="en">From $35/hr</span></b><p><span class="es">Los expertos ven su tarifa antes de aceptar.</span><span class="en">Experts see their pay rate before they accept.</span></p></div>
+    <div class="card"><h3><span class="es">Suscripción de talento certificado</span><span class="en">Certified talent subscription</span></h3><b><span class="es">US$2.500/mes</span><span class="en">$2,500/mo</span></b><p><span class="es">Acceso continuo, 2 contrataciones por trimestre incluidas.</span><span class="en">Ongoing access, 2 placements a quarter included.</span></p></div>
+  </div>
+</div></section>
+
+<section class="band ink green" id="proof"><div class="wrap">
+  <p class="kicker"><span class="es">Así vamos</span><span class="en">How we're doing</span></p>
+  <h2><span class="es">Cada caso de éxito, medido de las mismas cuatro formas.</span><span class="en">Every case study, measured the same four ways.</span></h2>
+  <p class="lead"><span class="es">Publicamos uno por cada contratación aprobada, frente a la línea base de la propia empresa. Cada contratación suma a los empleos CTI que Ruta N reporta a la ciudad. Los testimonios aparecen solo cuando las empresas los aprueban.</span><span class="en">We publish one for each approved placement, against the client's own baseline. Every placement adds to the science, technology and innovation jobs Ruta N reports to the city. Testimonials appear only once real clients approve them.</span></p>
+  <div class="metrics">
+    <div><b><span class="es">Tiempo a finalistas</span><span class="en">Time to shortlist</span></b><span class="es">Días desde la solicitud hasta los finalistas certificados</span><span class="en">Days from intake to certified finalists</span></div>
+    <div><b><span class="es">Entrevistas por oferta</span><span class="en">Interviews per offer</span></b><span class="es">Cuántas entrevistas se necesitaron</span><span class="en">How many interviews it took</span></div>
+    <div><b><span class="es">Retención a 90 días</span><span class="en">90-day retention</span></b><span class="es">Personas que siguen en el cargo</span><span class="en">Placements still in role</span></div>
+    <div><b><span class="es">Puntaje vs. desempeño</span><span class="en">Score vs performance</span></b><span class="es">Evaluación del jefe frente a la hoja de evidencia</span><span class="en">Manager rating against the evidence sheet</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="experts"><div class="wrap">
+  <p class="kicker"><span class="es">Para el talento de Medellín</span><span class="en">For Medellín's talent</span></p>
+  <h2><span class="es">Demuéstralo una vez. Trabaja con empresas de todo el mundo.</span><span class="en">Prove it once. Work with companies worldwide.</span></h2>
+  <p class="lead"><span class="es">¿Pasaste por un bootcamp de Ruta N? Tu certificación es el siguiente paso.</span><span class="en">Did you go through a Ruta N bootcamp? Certification is your next step.</span></p>
+  <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))">
+    <div class="card"><h3><span class="es">Certificación gratuita</span><span class="en">Free certification</span></h3><p><span class="es">Una hoja de evidencia con sello Ruta N que conservas y compartes donde quieras, con retroalimentación en cada evaluación y nuevos intentos.</span><span class="en">A Ruta N-stamped evidence sheet you keep and can share anywhere, with feedback on every assessment and retakes.</span></p></div>
+    <div class="card"><h3><span class="es">Pago publicado</span><span class="en">Published pay</span></h3><p><span class="es">De US$20 a US$90 por hora según el área, visible antes de aceptar cualquier proyecto.</span><span class="en">$20 to $90/hr depending on field, shown before you accept any project.</span><span class="rv"><span class="es">ejemplo</span><span class="en">sample</span></span></p></div>
+    <div class="card"><h3><span class="es">Compromiso de trabajo justo</span><span class="en">Fair-work pledge</span></h3><p><span class="es">Pago por todo el trabajo requerido, sin vigilancia por cámara durante el trabajo pagado</span><span class="en">Paid for all required work, no webcam surveillance during paid work</span><span class="rv"><span class="es">por confirmar</span><span class="en">to confirm</span></span><span class="es">, y contratación formal a través de nuestro aliado de nómina</span><span class="en">, correct classification via our payroll partner</span><span class="rv"><span class="es">aliado por definir</span><span class="en">partner to choose</span></span>.</p></div>
+  </div>
+  <div class="ctas"><a class="btn" href="#start"><span class="es">Empezar mi certificación</span><span class="en">Start certification</span></a></div>
+</div></section>
+
+<section class="band" id="trust" style="background:var(--paper);border-top:1px solid var(--line)"><div class="wrap">
+  <h2><span class="es">Confianza y privacidad.</span><span class="en">Trust and privacy.</span></h2>
+  <div class="split" style="margin-top:20px">
+    <div><h3><span class="es">Tus datos</span><span class="en">Your data</span></h3><p><span class="es">Los resultados se comparten solo con las empresas a las que te postulas. Exporta o elimina tu registro cuando quieras, conforme a la Ley 1581 de 2012 de protección de datos personales.</span><span class="en">Assessment results are shared only with clients you apply to. Export or delete your record any time, under Colombia's Ley 1581 of 2012 on personal data.</span></p></div>
+    <div><h3><span class="es">Contratación justa</span><span class="en">Fair hiring</span></h3><p><span class="es">Una persona toma cada decisión de contratación. Las evaluaciones se basan en el cargo y se revisan para evitar impactos desiguales.</span><span class="en">A person makes every hiring decision. Assessments are role-based and reviewed for adverse impact.</span><span class="rv"><span class="es">confirmar proceso de auditoría</span><span class="en">confirm audit process</span></span></p></div>
+  </div>
+</div></section>
+
+<section class="band ink" id="start"><div class="wrap">
+  <h2><span class="es">Cuéntanos el cargo. Conoce finalistas certificados esta semana.</span><span class="en">Tell us the role. Meet certified finalists this week.</span></h2>
+  <p class="lead"><span class="es">Un estratega de talento de Ruta N te responde en un día hábil.</span><span class="en">A Ruta N talent strategist replies within one business day.</span></p>
+  <form id="f" novalidate>
+    <label><span class="es">Correo corporativo</span><span class="en">Work email</span><input id="em" type="email" data-ph-es="nombre@empresa.com" data-ph-en="name@company.com" placeholder="nombre@empresa.com"></label>
+    <label><span class="es">Empresa</span><span class="en">Company</span><input id="co"></label>
+    <label><span class="es">Cargo a cubrir</span><span class="en">Role to fill</span><input id="ro" data-ph-es="p. ej. Ingeniera de plataforma" data-ph-en="e.g. Platform engineer" placeholder="p. ej. Ingeniera de plataforma"></label>
+    <label><span class="es">Tipo</span><span class="en">Type</span><select id="ty"><option data-es="Contratación directa" data-en="Permanent hire">Contratación directa</option><option data-es="Equipo por contrato" data-en="Contract team">Equipo por contrato</option><option data-es="Equipo experto para entrenar IA" data-en="Expert team for AI training">Equipo experto para entrenar IA</option></select></label>
+    <label class="chk"><input id="ok" type="checkbox"><span><span class="es">Autorizo el tratamiento de mis datos según la <a href="#trust">Política de Privacidad</a> (Ley 1581 de 2012; aplican derechos GDPR).</span><span class="en">I agree to the processing of my data under the <a href="#trust">Privacy Policy</a> (Colombia Ley 1581 and GDPR rights apply).</span></span></label>
+    <div class="full"><button class="btn" type="submit"><span class="es">Solicitar finalistas certificados</span><span class="en">Request certified finalists</span></button></div>
+  </form>
+</div></section>
+</main>
+
+<footer class="band" style="padding-block:36px"><div class="wrap">
+  <div><a class="logo" href="#top" aria-label="Ruta N Medellín"><svg viewBox="0 0 136.3 72" aria-hidden="true"><use href="#rutan"/></svg><span>Talento N</span></a><p style="margin:12px 0 0"><span class="es">Staffing con evidencia, desde el corazón de la innovación en Medellín.</span><span class="en">Staffing with proof, from the heart of Medellín's innovation.</span><br>Complejo Ruta N, Medellín, Colombia · talento@rutan.example</p></div>
+  <div><a href="#hire"><span class="es">Contratar</span><span class="en">Hire</span></a> · <a href="#verify"><span class="es">Cómo certificamos</span><span class="en">How we certify</span></a> · <a href="#pricing"><span class="es">Tarifas</span><span class="en">Pricing</span></a> · <a href="#experts"><span class="es">Certifícate</span><span class="en">Get certified</span></a> · <a href="#trust"><span class="es">Política de Privacidad</span><span class="en">Privacy Policy</span></a><br><span class="es">Certificación con tecnología de SkillCertify</span><span class="en">Certification powered by SkillCertify</span></div>
+</div>
+<div class="wrap mock"><span class="es">Maqueta conceptual preparada para Ruta N por SkillCertify. No es un sitio oficial de Ruta N; los datos de candidatos son de demostración.</span><span class="en">Concept mockup prepared for Ruta N by SkillCertify. Not an official Ruta N website; candidate data is demo data.</span></div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let L="es";
+try{const q=new URLSearchParams(location.search).get("lang");const s=localStorage.getItem("rn-lang");L=q=="en"||q=="es"?q:(s=="en"?"en":"es")}catch(e){}
+const t=o=>o[L];
+const people=[
+ {i:"VR",n:"Valentina R.",r:{es:"Ingeniera de plataforma · candidata demo",en:"Platform engineer · demo candidate"},tab:"Kubernetes",s:[[{es:"Prueba de conocimiento",en:"Knowledge test"},92,70],[{es:"Laboratorio práctico",en:"Hands-on lab"},100,70],[{es:"Razonamiento abstracto",en:"Abstract reasoning"},84,70]],l:[[{es:"Ejecutar un Pod",en:"Run a Pod"},{es:"7,6 min · 1 intento · lo superó el 100% del grupo",en:"7.6 min · 1 attempt · 100% of pool passed"},100],[{es:"Exponerlo con un Service",en:"Expose it with a Service"},{es:"15,2 min · 1 intento · lo superó el 100% del grupo",en:"15.2 min · 1 attempt · 100% of pool passed"},100],[{es:"Escalar un Deployment",en:"Scale a Deployment"},{es:"22,8 min · 2 intentos · lo superó el 80% del grupo",en:"22.8 min · 2 attempts · 80% of pool passed"},100],[{es:"Un ConfigMap",en:"A ConfigMap"},{es:"30,4 min · 1 intento · lo superó el 40% del grupo",en:"30.4 min · 1 attempt · 40% of pool passed"},100],[{es:"Límites de recursos",en:"Resource limits"},{es:"38,0 min · 1 intento · lo superó el 40% del grupo",en:"38.0 min · 1 attempt · 40% of pool passed"},100]],g:"1 prompt",gs:{es:"1.030 tokens de IA en todo el laboratorio",en:"1,030 AI tokens across the lab"},t:"100/100",ctx:{es:"Puntaje de laboratorio 100, percentil 90 entre 5 evaluados (mediana 80, mínimo 60). Resultados reales de pruebas de demostración en sandbox con candidatos ficticios, al 3 de diciembre de 2026.",en:"Lab score 100, 90th percentile of 5 takers (median 80, cutoff 60). Real results from sandbox demo runs with fictional candidates, as of Dec 3, 2026."}},
+ {i:"SM",n:"Santiago M.",r:{es:"Analista de datos · candidato demo",en:"Data analyst · demo candidate"},tab:"SQL",s:[[{es:"Prueba de conocimiento",en:"Knowledge test"},90,70],[{es:"Laboratorio práctico",en:"Hands-on lab"},100,60],[{es:"Reconocimiento de patrones",en:"Pattern recognition"},74,70]],l:[[{es:"Seleccionar todos los usuarios",en:"Select all users"},{es:"4,1 min · 1 intento",en:"4.1 min · 1 attempt"},100],[{es:"Solo desarrolladores",en:"Developers only"},{es:"8,2 min · 1 intento",en:"8.2 min · 1 attempt"},100],[{es:"Unir usuarios y pedidos",en:"Join users and orders"},{es:"12,3 min · 1 intento",en:"12.3 min · 1 attempt"},100],[{es:"Pedidos por usuario",en:"Orders per user"},{es:"16,4 min · 2 intentos",en:"16.4 min · 2 attempts"},100],[{es:"Ingreso total",en:"Total revenue"},{es:"20,5 min · 1 intento",en:"20.5 min · 1 attempt"},100]],g:"1 prompt",gs:{es:"670 tokens de IA en todo el laboratorio",en:"670 AI tokens across the lab"},t:"100/100",ctx:{es:"Puntaje de laboratorio 100; grupo muy pequeño para un percentil (3 evaluados). Resultados reales de pruebas de demostración en sandbox con candidatos ficticios, al 3 de diciembre de 2026.",en:"Lab score 100; pool too small for a percentile (3 takers). Real results from sandbox demo runs with fictional candidates, as of Dec 3, 2026."}}];
+let cur=0;
+function show(k){
+ cur=k;const p=people[k];
+ $("index").innerHTML=people.map((q,j)=>`<button role="tab" aria-selected="${j==k}" data-k="${j}">${esc(q.n)}<small>${esc(t(q.r).split(" · ")[0])} · ${esc(q.tab)}</small></button>`).join("");
+ $("mono").textContent=p.i;$("nm").textContent=p.n;$("rl").textContent=t(p.r);
+ $("stamp").textContent=L=="es"?"CERTIFICADO":"CERTIFIED";
+ $("cols").innerHTML=p.s.map(x=>`<div class="col"><b>${x[1]}</b><span>${esc(t(x[0]))}</span><i class="${x[1]>=x[2]?"pass":""}">${x[1]>=x[2]?(L=="es"?"Supera el mínimo de ":"Passed the ")+x[2]+(L=="es"?"":" cutoff"):(L=="es"?"Bajo el mínimo de ":"Below the ")+x[2]+(L=="es"?"":" cutoff")}</i></div>`).join("");
+ $("labs").innerHTML=p.l.map(x=>`<li><div>${esc(t(x[0]))}<small>${esc(t(x[1]))}</small></div><span class="v">${x[2]}</span></li>`).join("");
+ $("gv").textContent=p.g;$("gs").textContent=t(p.gs);$("trust").textContent=p.t;$("ctx").textContent=t(p.ctx);
+}
+function bounce(){const st=$("stamp");st.style.animation="none";void st.offsetWidth;st.style.animation=""}
+$("index").addEventListener("click",e=>{const b=e.target.closest("button");if(b){show(+b.dataset.k);bounce()}});
+const steps=$("steps");
+const go=d=>{const w=steps.querySelector(".step").offsetWidth+12;steps.scrollBy({left:d*w,behavior:"smooth"})};
+$("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);
+steps.addEventListener("keydown",e=>{if(e.key=="ArrowRight")go(1);if(e.key=="ArrowLeft")go(-1)});steps.tabIndex=0;
+const cards=[[{es:"Ingeniero ML senior",en:"Senior ML engineer"},{es:"Python, evaluación de LLM",en:"Python, LLM evals"},92,{es:"El Poblado, Medellín · disponible en 2 semanas",en:"El Poblado, Medellín · available in 2 weeks"}],[{es:"Ingeniera de analítica",en:"Analytics engineer"},{es:"SQL, dbt, estadística",en:"SQL, dbt, statistics"},95,{es:"Envigado · disponible ya",en:"Envigado · available now"}],[{es:"Experta clínica",en:"Clinical expert"},{es:"Medicina interna, calificación de modelos",en:"Internal medicine, model grading"},94,{es:"Laureles, Medellín · 10 h/semana",en:"Laureles, Medellín · 10 hrs/week"}],[{es:"Desarrollador full-stack",en:"Full-stack engineer"},{es:"TypeScript, agentes de IA",en:"TypeScript, AI agents"},89,{es:"Itagüí · disponible ya",en:"Itagüí · available now"}],[{es:"Experta legal",en:"Legal expert"},{es:"Contratos, evaluación de modelos",en:"Contracts, model evaluation"},90,{es:"Sabaneta · 15 h/semana",en:"Sabaneta · 15 hrs/week"}],[{es:"Científico de datos",en:"Data scientist"},{es:"Pronósticos, Python",en:"Forecasting, Python"},87,{es:"Rionegro, Antioquia · disponible en 1 semana",en:"Rionegro, Antioquia · available in 1 week"}]];
+function renderCards(){$("cards").innerHTML=cards.map(c=>`<div class="card"><div class="top"><h3>${esc(t(c[0]))}</h3><span class="s">${c[2]}</span></div><p>${esc(t(c[1]))}</p><p>${esc(t(c[3]))}</p></div>`).join("")}
+const rows=[[{es:"Cómo se verifican las habilidades",en:"How skills are checked"},{es:"Pruebas y laboratorios prácticos, con resultados compartidos contigo",en:"Tests plus hands-on labs, results shared with you"},{es:"Una entrevista privada o una prueba única",en:"A private AI interview or a one-time test"}],[{es:"Dominio de la IA",en:"AI fluency"},{es:"Medido a partir de trabajo real en laboratorio",en:"Measured from real lab work"},{es:"No se mide",en:"Not measured"}],[{es:"Vigencia",en:"Freshness"},{es:"Re-certificación periódica",en:"Re-checked on a schedule"},{es:"Se verifica una vez, al inscribirse",en:"Checked once at sign-up"}],[{es:"Si la contratación no cumple",en:"If the hire falls short"},{es:"Garantía de habilidades de 90 días",en:"90-day skills guarantee"},{es:"Búsqueda de reemplazo, si acaso",en:"Replacement search, if any"}],[{es:"Respaldo",en:"Backing"},{es:"Ruta N, la Alcaldía de Medellín y su red de aliados",en:"Ruta N, the City of Medellín and its partner network"},{es:"Una agencia privada",en:"A private agency"}],[{es:"Tarifas y pago a expertos",en:"Pricing and expert pay"},{es:"Tarifas y rangos de pago publicados",en:"Published rates and pay ranges"},{es:"No se publican",en:"Not published"}]];
+let cv="us";
+function cmp(v){cv=v;$("cmp").className="cmp "+v;$("cmp").innerHTML=rows.map(r=>`<li><b>${esc(t(r[0]))}</b><span>${esc(t(v=="us"?r[1]:r[2]))}</span></li>`).join("");document.querySelectorAll(".switch button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==v))}
+document.querySelectorAll(".switch button").forEach(b=>b.onclick=()=>cmp(b.dataset.v));
+const fmt=n=>(L=="es"?"US$":"$")+Math.round(n).toLocaleString(L=="es"?"es-CO":"en-US");
+function calc(){const s=+$("sal").value;$("salv").textContent=fmt(s);$("fee").textContent=fmt(s*.18);$("save").textContent=L=="es"?fmt(s*.04)+" menos que una tarifa típica de agencia del 22%":fmt(s*.04)+" less than a typical 22% agency fee"}
+$("sal").addEventListener("input",calc);
+function setLang(l){
+ L=l;document.documentElement.lang=l;
+ try{localStorage.setItem("rn-lang",l)}catch(e){}
+ document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==l));
+ document.querySelectorAll("[data-ph-"+l+"]").forEach(el=>el.placeholder=el.getAttribute("data-ph-"+l));
+ document.querySelectorAll("option[data-"+l+"]").forEach(o=>o.textContent=o.getAttribute("data-"+l));
+ document.title=l=="es"?"Talento N · Ruta N Medellín":"Talento N · Ruta N Medellín (EN)";
+ show(cur);renderCards();cmp(cv);calc();
+ const m=document.querySelector(".msg");if(m)m.remove();
+}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+setLang(L);
+$("rvt").addEventListener("click",e=>{const on=document.body.classList.toggle("clean");const b=e.currentTarget;b.querySelector(".es").textContent=on?"Ver notas de revisión":"Ocultar notas de revisión";b.querySelector(".en").textContent=on?"Show review notes":"Hide review notes";b.setAttribute("aria-pressed",on)});
+$("f").addEventListener("submit",e=>{
+ e.preventDefault();
+ const em=$("em").value.trim(),co=$("co").value.trim();
+ const old=document.querySelector(".msg");if(old)old.remove();
+ const m=document.createElement("div");m.className="msg";
+ m.textContent=(!em||!co)?(L=="es"?"Agrega tu correo corporativo y tu empresa.":"Please add your work email and company."):!$("ok").checked?(L=="es"?"Acepta la política de privacidad para continuar.":"Please accept the privacy terms to continue."):(L=="es"?`Solo demostración: no se envió nada. En el sitio real, ${co} recibiría respuesta en ${em} en un día hábil.`:`Demo only: nothing was sent. On the live site, ${co} would hear back at ${em} within one business day.`);
+ $("f").appendChild(m);
+});
+}
+</script>
+</body></html>
